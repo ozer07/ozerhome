@@ -1,0 +1,39 @@
+============================================================
+ÖZER AİLESİ PC KONTROL v3.1 - BULUT + GİZLİ GÖZLEMCİ MİMARİSİ
+============================================================
+
+BU SÜRÜMDE NE DEĞİŞTİ?
+1. Bulut Kontrol Merkezi (cloud_server.py):
+   - Telefonunuzdaki arayüz artık PC'nin yerel IP'sine değil, doğrudan kendi bulut
+     sunucunuza (Render, Railway, Fly.io, VPS vb.) bağlanır.
+   - Ev Wi-Fi'si dışında mobil veriden de PC'yi görebilir, kilitleyebilir,
+     ek süre verebilir, site engelleyebilir veya kapatabilirsiniz.
+
+2. PC'de Görünmez Gözlemci (stealth_observer.py):
+   - Masaüstünde pencere, bildirim tepsisi ikonu veya kısayol oluşturmaz.
+   - PC'de hiçbir dinleyen port (8764/8765) açmaz; yalnızca dışarıya (buluta)
+     güvenli HTTPS/HTTP isteği gönderir.
+   - C:\ProgramData\Microsoft\Windows\AudioSessionSync altına gizli sistem
+     dosyası ve "Microsoft\Windows\Audio\AudioSessionSync" zamanlanmış görevi
+     olarak yerleşir; çocuklar tarafından fark edilmez.
+   - İnternet geçici kesilse dahi son bulut kurallarını yerel önbellekten uygular.
+
+ADIM 1: BULUT SUNUCUYU BAŞLATMA
+- cloud_server.py dosyasını (veya Dockerfile / Procfile ile tüm bulut klasörünü)
+  ücretsiz/ücretli bir Python barındırma servisine (Render.com, Railway.app,
+  Koyeb, VPS vb.) yükleyin.
+- İsteğe bağlı ortam değişkenleri:
+  * PORT      : Sunucu portu (varsayılan 8080)
+  * DATA_DIR  : Veritabanı JSON dosyasının kalıcı klasörü
+  * ADMIN_PIN : İlk kurulum PIN'i (boş bırakılırsa ilk açılışta tarayıcıdan belirlenir)
+- Tarayıcıdan bulut adresinizi açın, PIN belirleyin ve ekranda görünen
+  AGENT_TOKEN anahtarını kopyalayın.
+
+ADIM 2: PC'YE GİZLİ GÖZLEMCİYİ KURMA
+- PC'de GIZLI_AJAN_KUR.bat dosyasına sağ tıklayıp "Yönetici olarak çalıştır" deyin.
+- Bulut adresinizi (örn. https://sizin-uygulamaniz.onrender.com) ve AGENT_TOKEN
+  anahtarını yapıştırın.
+- Kurulum tamamlandıktan sonra indirdiğiniz ZIP/kurulum klasörünü PC'den
+  tamamen silebilirsiniz; gözlemci gizli sistem klasöründen çalışmaya devam eder.
+
+- Bulut panelindeki 'PC KAPAT (BİLGİSAYARI KAPAT)' butonu ile bilgisayarı uzaktan kapatabilirsiniz.
