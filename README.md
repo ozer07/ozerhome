@@ -1,0 +1,2 @@
+# ozerhome
+ev pc otomasyonu
